@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>编辑用户</title>
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body class="container mt-5">
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>编辑用户</h2>
+    <div>
+        <a href="/users" class="btn btn-secondary">→返回管理页</a>
+        <a href="/login" class="btn btn-light ml-2">→返回登录页</a>
+    </div>
+</div>
+<form action="/users/edit" method="post">
+    <input type="hidden" name="id" th:value="${user.id}">
+    <div class="form-group">
+        <label>用户名</label>
+        <input type="text" name="username" th:value="${user.username}" class="form-control" required>
+    </div>
+    <div class="form-group">
+        <label>密码</label>
+        <input type="password" name="password" th:value="${user.password}" class="form-control" required>
+    </div>
+    <button type="submit" class="btn btn-primary">保存→管理页</button>
+</form>
+</body>
+</html>
